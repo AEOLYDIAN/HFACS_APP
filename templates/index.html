@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HFACS Dashboard</title>
+
+
+
+<style>
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f9fafc;
+    margin: 0;
+    padding: 0;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #007bff;
+    color: white;
+    padding: 15px 30px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+header h1 {
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+header button {
+    background-color: white;
+    color: #007bff;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 16px;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+header button:hover {
+    background-color: #f0f0f0;
+}
+
+.main-container {
+    max-width: 900px;
+    margin: 40px auto;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    padding: 40px;
+}
+
+.actions {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.actions button {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 20px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.actions button:hover {
+    background-color: #0056b3;
+}
+
+.progress-container {
+    margin-bottom: 30px;
+}
+
+.progress-bar {
+    background-color: #eee;
+    border-radius: 10px;
+    width: 100%;
+    height: 25px;
+    overflow: hidden;
+    margin-top: 5px;
+}
+
+.progress-fill {
+    height: 100%;
+    background-color: #007bff;
+    border-radius: 10px 0 0 10px;
+    transition: width 0.5s ease;
+}
+
+.search-bar {
+    text-align: right;
+    margin-bottom: 30px;
+}
+
+.search-bar input {
+    padding: 8px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    width: 220px;
+}
+
+.search-bar button {
+    padding: 8px 14px;
+    border-radius: 6px;
+    border: none;
+    background-color: #007bff;
+    color: white;
+    cursor: pointer;
+}
+
+.search-bar button:hover {
+    background-color: #0056b3;
+}
+
+.footer {
+    text-align: center;
+    color: #aaa;
+    margin-top: 40px;
+    font-size: 0.85rem;
+}
+</style>
+</head>
+
+<body>
+<header>
+    <h1>Welcome, {{ user.first_name }} {{ user.last_name }}</h1>
+    <a href="{{ url_for('logout') }}"><button>Log Out</button></a>
+</header>
+
+<div class="main-container">
+
+    
+    <div class="actions">
+        <a href="{{ url_for('details') }}"><button>Add Entry</button></a>
+        <a href="{{ url_for('details') }}"><button>Download CSV</button></a>
+    </div>
+
+    
+    <div class="progress-container">
+    <!-- User progress -->
+    <p>Your Progress: {{ user['reports']|length }} / 25 reports</p>
+    <div class="progress-bar">
+        <div class="progress-fill" style="width: {{ (user['reports']|length / 25) * 100 }}%;"></div>
+    </div>
+
+    <!-- Total progress -->
+    <p>Total Progress: {{ total }} / 100 reports</p>
+    <div class="progress-bar">
+        <div class="progress-fill" style="width: {{ (total / 100) * 100 }}%;"></div>
+    </div>
+</div>
+    
+    
+
+    
+
+
+</body>
+</html>

@@ -1,0 +1,28 @@
+{
+  "aditya": {
+    "password": "pass123",
+    "first_name": "Aditya",
+    "last_name": "Pant",
+    "reports": [
+      "JAL123"
+    ]
+  },
+  "saurav": {
+    "password": "john_the_don",
+    "first_name": "Saurav",
+    "last_name": "Khawas",
+    "reports": []
+  },
+  "chanakya": {
+    "password": "pukidrishya",
+    "first_name": "Chanakya",
+    "last_name": "Aryal",
+    "reports": []
+  },
+  "saurya": {
+    "password": "gayforhitler",
+    "first_name": "Saurya",
+    "last_name": "Shrestha",
+    "reports": []
+  }
+}

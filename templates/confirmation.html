@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confirmation</title>
+    
+    <style>
+    body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f9fafc;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #007bff;
+            color: white;
+            padding: 15px 30px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 1.5rem;
+        }
+
+        header button {
+            background-color: white;
+            color: #007bff;
+            border: none;
+            border-radius: 6px;
+            padding: 8px 16px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        header button:hover {
+            background-color: #f0f0f0;
+        }
+
+        #flight-details {
+            max-width: 900px;
+            margin: 40px auto;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            padding: 40px;
+        }
+        #failure_nodes {
+            max-width: 900px;
+            margin: 40px auto;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            padding: 40px;
+        }
+        .cool-button {
+            
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 10px 20px;
+            cursor: pointer;
+            transition: background 0.2s ease;
+            margin-top: 20px;
+            margin: 20px auto 0 auto; 
+            display:block;
+        }
+
+        .cool-button:hover {
+            background-color: #0056b3;
+        }
+      </style>
+</head>
+<body>
+  <header>
+    <h1>Please Check Properly the details you have provided {{data.first_name}}</h1>
+    <a href="{{ url_for('logout') }}">
+            <button>Log Out</button>
+      </a>
+  </header>
+    <div id="flight-details">
+      <h2>Flight Details</h2>
+    {% for key,value in flight_data['flight_details'].items() %}
+    <li>{{key}} : {{value}} </li><br>
+    {% endfor %}
+  </div>
+
+  
+  <div id="failure_nodes">
+    <h2>Selected Nodes for {{flight_data['flight_details']['Flight Number']}}</h2>
+    {% for x in selected %}
+    <li>{{x}}</li><br>
+    {% endfor %}
+  </div>
+  <form method="POST" action="{{url_for('post_submission')}}">
+    <button class="cool-button" type="submit">Confirm and Submit</button>
+  </form>
+</body>
+</html>

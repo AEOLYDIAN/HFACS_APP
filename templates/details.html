@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flight Details</title>
+    
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f9fafc;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #007bff;
+            color: white;
+            padding: 15px 30px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 1.5rem;
+        }
+
+        header button {
+            background-color: white;
+            color: #007bff;
+            border: none;
+            border-radius: 6px;
+            padding: 8px 16px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        header button:hover {
+            background-color: #f0f0f0;
+        }
+        #Flight_Details{
+            display: block; 
+            margin-bottom: 10px;
+            position: fixed;  
+            top: 30%;         /* distance from top */
+            right: 30%;       /* distance from right */
+            width: 40%;     
+            background-color: #f8f8f8; 
+            padding: 25px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            z-index: 1000;
+            justify-content: center;
+            font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif ;
+            }
+
+        input{
+                display: block; 
+                margin-bottom: 10px;
+                
+                width:90%;
+
+            }
+        .cool-button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 10px 20px;
+            cursor: pointer;
+            transition: background 0.2s ease;
+            margin-top: 20px;
+        }
+
+        .cool-button:hover {
+            background-color: #0056b3;
+        }
+    
+  </style>
+
+
+
+
+</head>
+<body>
+    <header>
+        <h1>Add in the Flight Details</h1>
+        
+        <a href="{{ url_for('logout') }}">
+            <button>Log Out</button>
+        </a>
+    </header>
+    
+    <div id="Flight_Details">
+        <form method="POST">
+
+        <label>
+            Flight Number:
+            <input type="text" name="flight_number">
+        </label>
+        <label>
+            Date of Accident:
+            <input type="date" name="date" placeholder="Accident Date">
+        </label>
+        
+        <label>
+            Flight Operator:
+            <input type="text" name="operator">
+        </label>
+
+        <label>
+            Link to report:
+            <input type="text" name="link">
+        </label>
+
+        <label for="continent">Continent:</label>
+        <select name="continent" id="continent">
+        <option value="Africa">Africa</option>
+        <option value="Asia">Asia</option>
+        <option value="Europe">Europe</option>
+        <option value="North America">North America</option>
+        <option value="South America">South America</option>
+        <option value="Oceania">Oceania</option>
+        <option value="Antarctica">Antarctica</option>
+        </select>
+        
+        <div style="text-align: center; margin-top: 20px;">
+        <button class="cool-button" type="submit">Carry On To Classification</button>
+        </div>
+        <br>
+        *If the report is already studied, you cannot entry.
+        </form>
+        </div>
+
+        
+
+    
+</body>
+</html>
