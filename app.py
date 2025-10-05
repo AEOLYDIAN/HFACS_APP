@@ -1,6 +1,5 @@
 import os
 from flask import Flask, render_template,request,redirect,url_for,session
-import pandas as pd
 from hfacs_master import master
 from creds import credentials
 import json
