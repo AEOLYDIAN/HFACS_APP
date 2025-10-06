@@ -2,9 +2,7 @@ import os
 from flask import Flask, render_template,request,redirect,url_for,session
 from hfacs_master import master
 from creds import credentials
-import json
-import datetime
-from data import update_json,str_to_edges
+from data import str_to_edges
 from pymongo import MongoClient
 
 base_dir = os.path.dirname(os.path.abspath(__file__))
