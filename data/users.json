@@ -1,5 +1,6 @@
+[
 {
-  "aditya": {
+    "username":"aditya",
     "password": "pass123",
     "first_name": "Aditya",
     "last_name": "Pant",
@@ -7,22 +8,33 @@
       "JAL123"
     ]
   },
-  "saurav": {
+  {
+    "username":"saurav",
     "password": "john_the_don",
     "first_name": "Saurav",
     "last_name": "Khawas",
     "reports": []
   },
-  "chanakya": {
+  {
+    "username":"chanakya",
     "password": "pukidrishya",
     "first_name": "Chanakya",
     "last_name": "Aryal",
     "reports": []
   },
-  "saurya": {
+  {
+    "username":"saurya",
     "password": "gayforhitler",
     "first_name": "Saurya",
     "last_name": "Shrestha",
     "reports": []
+  },
+  {
+    "username":"aditya",
+    "password": "eminem",
+    "first_name": "Aayush",
+    "last_name": "Bhattarai",
+    "reports": []
   }
-}
+
+]

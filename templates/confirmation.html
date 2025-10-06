@@ -58,6 +58,16 @@
             box-shadow: 0 4px 12px rgba(0,0,0,0.05);
             padding: 40px;
         }
+
+        #Edges_Submit{
+          max-width: 900px;
+          margin: 40px auto;
+          background: white;
+          border-radius: 16px;
+          box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+          padding: 40px;
+
+        }
         .cool-button {
             
             background-color: #007bff;
@@ -75,11 +85,19 @@
         .cool-button:hover {
             background-color: #0056b3;
         }
+        input{
+                display: block; 
+                margin-bottom: 10px;
+                
+                width:90%;
+
+            }
+        
       </style>
 </head>
 <body>
   <header>
-    <h1>Please Check Properly the details you have provided {{data.first_name}}</h1>
+    <h1>Please Check Properly the details you have provided</h1>
     <a href="{{ url_for('logout') }}">
             <button>Log Out</button>
       </a>
@@ -94,12 +112,24 @@
   
   <div id="failure_nodes">
     <h2>Selected Nodes for {{flight_data['flight_details']['Flight Number']}}</h2>
-    {% for x in selected %}
-    <li>{{x}}</li><br>
+    {% for x in range(selected|length) %}
+    <li>{{selected[x]}},{{codes[x]}}</li><br>
     {% endfor %}
+    
   </div>
-  <form method="POST" action="{{url_for('post_submission')}}">
+  
+    <div id="Edges_Submit">
+     <form method="POST" action="{{url_for('post_submission')}}">
+      <label>
+      Please Input the Edges in the following format:<br>
+        [("Source1","Target1"),("Source2","Target2"),....]
+    
+    <br>
+    <br>
+    <input type="text" name="edges_ko_raw_string">
+    </label>
     <button class="cool-button" type="submit">Confirm and Submit</button>
   </form>
+  </div>
 </body>
 </html>

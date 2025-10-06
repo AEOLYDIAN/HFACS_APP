@@ -4,11 +4,27 @@ from hfacs_master import master
 from creds import credentials
 import json
 import datetime
-from data import update_json
+from data import update_json,str_to_edges
+from pymongo import MongoClient
 
 base_dir = os.path.dirname(os.path.abspath(__file__))
 app=Flask(__name__)
 app.secret_key = 'john_the_don'
+
+MONGO_URI="mongodb+srv://aditya:MacBook12345@hfacsapp.rn0p4vk.mongodb.net/"
+
+client = MongoClient(MONGO_URI)
+db = client['HFACS_App']
+users_col = db['Users']
+reports_col=db['Report_Records']
+
+try:
+    client.admin.command('ping')
+    print("Pinged your deployment. You successfully connected to MongoDB!")
+except Exception as e:
+    print(e)
+
+
 
 
 @app.route('/login', methods=['GET','POST'])
@@ -18,17 +34,19 @@ def login():
         username=request.form['username']
         password=request.form['password']
 
-        #Read JSON
-        with open("./data/users.json") as f:
-            users_data=json.load(f)
-        
-        if username in users_data and users_data[username]["password"]==password:
-            session['username']=username
-            return redirect(url_for('index'))
+        user=users_col.find_one({"username":username})
+        print(user)
+
+        if user and user.get("password")==password:
+            
+                session['username']=username
+                return redirect(url_for('index'))
+            
         else:
-            return "Invalid Credentials"
+            return "INVALID CREDS"
+        
+
     
-    return render_template('login.html')
 
 
 
@@ -37,22 +55,24 @@ def login():
 def index():
     
     if 'username' not in session:
-        return render_template('login.html')
+         return render_template('login.html')
     
-    username=session['username']
-    
-    with open("./data/users.json") as f:
-            users_data=json.load(f)
+    current_user=users_col.find_one({"username":session['username']})
+    user_done=len(current_user.get('reports'))
+    all_users = users_col.find()
+    total_done=sum(len(u.get('reports')) for u in all_users)
 
-    current_user=users_data[username]
     
-    total_done=sum(len(users['reports']) for users in users_data.values())
+   
     
+   
+
     return render_template('index.html',
-                           data=users_data,
+                           data=current_user,
                            total=total_done,
-                           user=current_user)
+                           user=user_done)
 
+    
 
 @app.route('/details', methods=['GET', 'POST'])
 
@@ -63,19 +83,22 @@ def details():
         date=request.form['date']
         operator=request.form['operator']
         flight_number=request.form['flight_number']
+        link=request.form['link']
         
-        with open('./data/users.json') as f:
-            users_data=json.load(f)
+        if not flight_number:
+            return "Must include flight number"
 
-        for x in users_data:
-            if flight_number in users_data[x]['reports']:
-                return f"Report Already Studied by {x}"
+        if reports_col.find_one({"Flight Details.Flight Number":flight_number}):
+            return "Report Already Submitted"
+        
+        
         
         session['flight_details']= {
                 'Flight Number': flight_number,
                 'Operator': operator,
                 'Date': date,
-                'Continent': continent
+                'Continent': continent,
+                'Link':link
         }
 
         
@@ -96,8 +119,7 @@ def classification():
 def confirmation():
     nodes=[]
     code_vector=[]
-    with open('./data/users.json') as f:
-            users_data=json.load(f)
+    
     
     
     for level1,subcats in master.HFACS_MASTER.items():
@@ -121,18 +143,46 @@ def confirmation():
     session['code_vector']=code_vector
     session['nodes']=nodes
     
-    return render_template('confirmation.html',selected=nodes,flight_data=session,data=users_data[session['username']])
+    return render_template('confirmation.html',selected=nodes,flight_data=session,codes=code_vector)
+
+@app.route('/post_submission', methods=['GET','POST'])
+def post_submission():
+    
+    if request.method=="POST":
+        edges_raw = request.form.get('edges_ko_raw_string', '').strip()
+
+        
+        edges_list = str_to_edges.parse_edges(edges_raw)
+        
+        session['edges']=edges_list  
+        details=session['flight_details']
+
+        json_string={'Flight Details':{
+        'Flight Number': details['Flight Number'],
+        'Operator':details['Operator'],
+        'Date':details['Date'],
+        'Continent':details['Continent'],
+        'Link':details['Link']
+        },
+        'Report Studied by': session["username"],
+        'Code Vector':session['code_vector'],
+        'Edges':session['edges'],
+        'Nodes':session['nodes']
+        }
+
+        reports_col.insert_one(json_string)
+        
+        return render_template('success.html')
+    
+    return redirect(url_for('index'))
+
 
 
 @app.route('/logout', methods=['GET','POST'])
 def logout():
     session.clear()
-    return redirect(url_for('login'))
-
-@app.route('/post_submission', methods=['GET','POST'])
-def post_submission():
-    update_json.update_reports_json(session,base_dir)
     return redirect(url_for('index'))
+
 
 if __name__=="__main__":
     app.run(debug=True)
