@@ -169,6 +169,10 @@ def post_submission():
         }
 
         reports_col.insert_one(json_string)
+        users_col.update_one(
+        {"username": session["username"]},  # Filter
+        {"$push": {"reports": details['Flight Number']}}  # Push into list
+        )
         
         return render_template('success.html')
     
