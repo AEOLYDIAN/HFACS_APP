@@ -26,8 +26,8 @@
   {"id": "OOPP1", "label": "Clearly defined objectives", "level_1": "Organizational Influence", "level_2": "Organizational Process", "level_3": "Procedures"},
   {"id": "OOPP2", "label": "Instructions", "level_1": "Organizational Influence", "level_2": "Organizational Process", "level_3": "Procedures"},
   {"id": "OOPP3", "label": "Standards", "level_1": "Organizational Influence", "level_2": "Organizational Process", "level_3": "Procedures"},
-  {"id": "OOPO1_OVR", "label": "Risk management", "level_1": "Organizational Influence", "level_2": "Organizational Process", "level_3": "Oversight"},
-  {"id": "OOPO2_OVR", "label": "Safety programs", "level_1": "Organizational Influence", "level_2": "Organizational Process", "level_3": "Oversight"},
+  {"id": "OOPOV1", "label": "Risk management", "level_1": "Organizational Influence", "level_2": "Organizational Process", "level_3": "Oversight"},
+  {"id": "OOPOV2", "label": "Safety programs", "level_1": "Organizational Influence", "level_2": "Organizational Process", "level_3": "Oversight"},
 
   {"id": "USIS1", "label": "Failed to provide guidance", "level_1": "Unsafe Supervision", "level_2": "Inadequate Supervision", "level_3": null},
   {"id": "USIS2", "label": "Failed to provide operational doctrine", "level_1": "Unsafe Supervision", "level_2": "Inadequate Supervision", "level_3": null},
