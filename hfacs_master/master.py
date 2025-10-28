@@ -49,8 +49,8 @@ HFACS_MASTER = {
                 "Standards": "OOPP3"
             },
             "Oversight": {
-                "Risk management": "OOPO1",
-                "Safety programs": "OOPO2"
+                "Risk management": "OOPOV1",
+                "Safety programs": "OOPOV2"
             }
         }
     },
