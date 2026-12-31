@@ -1,1 +1,1 @@
-A small web app I wrote to make data collection for final year project more efficient.
+A small web app to make data collection for final year project more efficient.
